@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Contacts Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h2>My Contacts Manager</h2>
+    <div class="header-buttons">
+      <button id="login-btn">Login</button>
+      <button id="signup-btn">Sign Up</button>
+      <button id="logout-btn" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <a href="../index.html">&larr; Back to Contact Manager</a>
+  <h2>Contacts - Cards & List View</h2>
+
+  <div class="tabs" role="tablist" aria-label="Contact views">
+    <div class="tab active" role="tab" tabindex="0" aria-selected="true" aria-controls="tab-cards" id="tab-cards-btn"></div>
+    <div class="tab" role="tab" tabindex="-1" aria-selected="false" aria-controls="tab-list" id="tab-list-btn"></div>
+  </div>
+
+  <div style="display:flex; justify-content:center; gap:12px; margin-bottom:20px;">
+    <input type="text" id="search" placeholder="Search contacts..." />
+    <button id="favourite-filter" title="Show Favourite Only">★</button>
+  </div>
+
+  <div id="cards-container" class="cards-container"></div>
+
+  <table id="list">
+    <thead>
+      <tr>
+        <th>Photo</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Telephone</th>
+        <th>Favourite</th>
+      </tr>
+    </thead>
+    <tbody id="list-tbody"></tbody>
+  </table>
+
+  <!-- Detail Popup -->
+  <div id="detail-popup" aria-hidden="true">
+    <div class="popup-content">
+      <span class="close-btn">&times;</span>
+      <img id="detail-img" src="" alt="Contact Image" />
+      <h3 id="detail-title"></h3>
+      <p id="detail-email"></p>
+      <p id="detail-mobile"></p>
+      <p id="detail-telephone"></p>
+      <p id="detail-favourite"></p>
+    </div>
+  </div>
+  
+  <!-- Login/Sign Up Popup -->
+  <div id="auth-popup" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="popup-content">
+      <span class="close-btn" role="button" aria-label="Close popup">&times;</span>
+      <h3 id="auth-title">Login</h3>
+      <form id="auth-form">
+        <input type="text" id="auth-name" placeholder="Full Name" style="display:none;" />
+        <input type="email" id="auth-email" placeholder="Email" required />
+        <input type="password" id="auth-password" placeholder="Password" required />
+        <input type="password" id="auth-confirm-password" placeholder="Confirm Password" style="display:none;" />
+        <button type="submit" id="auth-submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 My Contacts Manager
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

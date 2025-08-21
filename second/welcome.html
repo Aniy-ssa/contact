@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome & Contacts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 70px 20px 50px;
+      background: #f9f9f9;
+      min-height: 100vh;
+      color: #222;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #7fa7c8;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      z-index: 1000;
+      display: flex;
+      justify-content: center; /* Center welcome message */
+      align-items: center;
+      box-sizing: border-box;
+      gap: 20px;
+    }
+
+    #welcome-msg { flex: 1; text-align: center; }
+
+    #logout-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.4em;
+      color: white;
+    }
+
+    #logout-btn::before { content: "⏻"; } /* Shutdown icon */
+
+    #logout-btn:hover { color: #ffcccc; }
+    .container {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  flex: 1; /* evenly split space */
+  min-width: 300px; /* prevents collapsing on small screens */
+}
+
+.table-wrapper {
+  overflow-x: auto; /* horizontal scroll if table is too wide */
+}
+
+@media screen and (max-width: 768px) {
+  .container { flex-direction: column; }
+  .section { flex: 1 1 100%; } /* stack on small screens */
+}
+
+
+   
+
+    form label { display: block; margin: 10px 0 5px; }
+    form input[type="text"], form input[type="email"], form input[type="tel"], form input[type="file"] {
+      width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 10px; box-sizing: border-box;
+    }
+
+    form button {
+      padding: 10px 20px; border: none; background-color: #0077cc; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;
+    }
+
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    table th, table td { border: 1px solid #ddd; padding: 10px; text-align: center; vertical-align: middle; }
+    table th { background-color: #f2f2f2; }
+    #search { width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    .popup { position: fixed; top: 20px; right: 20px; background: #4caf50; color: white; padding: 10px 20px; border-radius: 8px; display: none; z-index: 999; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .action-icons span { cursor: pointer; margin: 0 6px; font-size: 20px; user-select: none; }
+
+    @media screen and (max-width: 768px) {
+      .container { flex-direction: column; }
+      header { flex-direction: column; text-align: center; gap: 10px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .section { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div id="welcome-msg">Hi, User!</div>
+    <button id="logout-btn" title="Logout"></button>
+  </header>
+
+  <div class="container">
+    <div class="section">
+      <h2>Add / Edit Contact</h2>
+      <form id="contact-form">
+        <input type="hidden" id="editingIndex" value="" />
+        <label for="first-name">First Name</label>
+        <input type="text" id="first-name" required />
+        <label for="last-name">Last Name</label>
+        <input type="text" id="last-name" required />
+        <label for="email">Email</label>
+        <input type="email" id="email" required />
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" required pattern="[0-9]{10}" title="Enter 10-digit mobile number" />
+        <label for="telephone">Telephone Number</label>
+        <input type="tel" id="telephone" required pattern="[0-9]{7,}" title="Enter valid telephone number" />
+        <label for="photo">Photo</label>
+        <input type="file" id="photo" accept="image/*" />
+        <label><input type="checkbox" id="favourite" /> Favourite</label>
+        <button type="submit">Save</button>
+      </form>
+    </div>
+
+    <div class="section">
+      <h2>Your Contact List</h2>
+      <input type="text" id="search" placeholder="Search by First or Last Name" />
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Profile</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Telephone</th>
+              <th>Favourite</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="main-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup" id="popup"></div>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    const welcomeMsg = document.getElementById("welcome-msg");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    if (!currentUser) {
+      window.location.href = "data.html";
+    } else {
+      welcomeMsg.textContent = `Hi, ${currentUser.email}`;
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("currentUser");
+      window.location.href = "data.html";
+    });
+
+    const form = document.getElementById("contact-form");
+    const table = document.getElementById("main-table");
+    const search = document.getElementById("search");
+    const popup = document.getElementById("popup");
+    const defaultImg = "https://via.placeholder.com/40";
+
+    let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
+
+    function renderTable() {
+      table.innerHTML = "";
+      contacts.sort((a, b) => a.firstName.localeCompare(b.firstName)); // Alphabetical
+      contacts.forEach((contact, index) => {
+        const row = table.insertRow();
+        row.insertCell().innerHTML = `<img src="${contact.imgSrc}" alt="Profile" />`;
+        row.insertCell().textContent = contact.firstName;
+        row.insertCell().textContent = contact.lastName;
+        row.insertCell().textContent = contact.email;
+        row.insertCell().textContent = contact.mobile;
+        row.insertCell().textContent = contact.telephone;
+        row.insertCell().textContent = contact.favourite ? "Yes" : "No";
+        const actionsCell = row.insertCell();
+        actionsCell.classList.add("action-icons");
+        actionsCell.innerHTML = `<span title="Edit" onclick="editRow(${index})">✏️</span>
+                                 <span title="Delete" onclick="deleteRow(${index})">🗑️</span>`;
+      });
+    }
+
+    renderTable();
+
+    
+    form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const firstName = document.getElementById("first-name").value.trim();
+  const lastName = document.getElementById("last-name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const telephone = document.getElementById("telephone").value.trim();
+  const photoInput = document.getElementById("photo");
+  const photo = photoInput.files[0];
+  const favourite = document.getElementById("favourite").checked;
+  const editingIndex = document.getElementById("editingIndex").value;
+
+  function saveContact(imgSrc) {
+    const contactData = { imgSrc, firstName, lastName, email, mobile, telephone, favourite };
+
+    if (editingIndex !== "") {
+      contacts[editingIndex] = contactData;
+      showPopup("Edited successfully!");
+    } else {
+      contacts.push(contactData);
+      showPopup("Saved successfully!");
+    }
+
+    localStorage.setItem("contacts", JSON.stringify(contacts));
+    form.reset();
+    photoInput.value = "";
+    document.getElementById("editingIndex").value = "";
+    renderTable();
+  }
+
+  if (photo) {
+    const reader = new FileReader();
+    reader.onloadend = function () {
+      saveContact(reader.result);
+    };
+    reader.readAsDataURL(photo);
+  } else {
+    // Keep old image when editing, or use default when new
+    let imgSrc = editingIndex !== "" ? contacts[editingIndex].imgSrc : defaultImg;
+    saveContact(imgSrc);
+  }
+});
+function editRow(index) {
+      const contact = contacts[index];
+      document.getElementById("first-name").value = contact.firstName;
+      document.getElementById("last-name").value = contact.lastName;
+      document.getElementById("email").value = contact.email;
+      document.getElementById("mobile").value = contact.mobile;
+      document.getElementById("telephone").value = contact.telephone;
+      document.getElementById("favourite").checked = contact.favourite;
+      document.getElementById("editingIndex").value = index;
+      document.getElementById("photo").value = "";
+    }
+
+    function deleteRow(index) {
+      if (confirm("Are you sure you want to delete this contact?")) {
+        contacts.splice(index, 1);
+        localStorage.setItem("contacts", JSON.stringify(contacts));
+        renderTable();
+        showPopup("Deleted successfully!");
+      }
+    }
+
+    function showPopup(message) {
+      popup.textContent = message;
+      popup.style.display = "block";
+      setTimeout(() => popup.style.display = "none", 2000);
+    }
+
+    search.addEventListener("input", function () {
+      const term = search.value.toLowerCase();
+      const rows = table.getElementsByTagName("tr");
+      Array.from(rows).forEach((row) => {
+        const first = row.cells[1]?.textContent.toLowerCase();
+        const last = row.cells[2]?.textContent.toLowerCase();
+        row.style.display = (first?.includes(term) || last?.includes(term)) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
+

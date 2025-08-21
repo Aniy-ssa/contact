@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+    <h2>My Contact table</h2>
+  </header>
+
+  <footer>
+    <p>© 2025 My Contact table</p>
+  </footer>
+
+
+<div class="container">
+  <div class="section">
+    <h2>Add / Edit Contact</h2>
+    <form id="contact-form">
+      <input type="hidden" id="editingIndex" value="" />
+      <label for="first-name">First Name</label>
+      <input type="text" id="first-name" required />
+      
+      <label for="last-name">Last Name</label>
+      <input type="text" id="last-name" required />
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" required />
+      
+      <label for="mobile">Mobile Number</label>
+      <input type="tel" id="mobile" required pattern="[0-9]{10}" title="Enter 10-digit mobile number" />
+      
+      <label for="telephone">Telephone Number</label>
+      <input type="tel" id="telephone" required pattern="[0-9]{7,}" title="Enter valid telephone number" />
+      
+      <label for="photo">Photo</label>
+      <input type="file" id="photo" accept="image/*" />
+      
+      <label>
+        <input type="checkbox" id="favourite" />
+        Favourite
+      </label>
+      
+      <button type="submit">Save</button>
+    </form>
+  </div>
+
+  <div class="section">
+    <h2>Contact List</h2>
+    <a href="./second/data.html" class="link-cards" target="_blank" rel="noopener noreferrer">
+      View All Contacts (Card View) &rarr;
+    </a>
+    <input type="text" id="search" placeholder="Search by First or Last Name" />
+    <table>
+      <thead>
+        <tr>
+          <th>Profile</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Telephone</th>
+          <th>Favourite</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="main-table">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

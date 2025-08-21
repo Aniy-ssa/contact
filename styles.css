@@ -1,0 +1,140 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f3f3f3;
+  margin: 0;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 40px);
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+form button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #0077cc;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+table th {
+  background-color: #f2f2f2;
+}
+
+#search {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+.popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #4caf50;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: none;
+  z-index: 999;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.action-icons span {
+  cursor: pointer;
+  margin: 0 6px;
+  font-size: 20px;
+  user-select: none;
+}
+
+.link-cards {
+  margin-bottom: 10px;
+  font-weight: bold;
+  display: inline-block;
+  color: #0077cc;
+  cursor: pointer;
+  text-decoration: underline;
+}
+body {
+  padding-top: 60px;   
+  padding-bottom: 50px; 
+  margin: 0;
+}
+
+header, footer {
+  width: 100%;
+  background: #91b7d2;
+  color: #fff;
+  text-align: center;
+  padding: 12px 0;
+  position: fixed;
+  left: 0;
+  z-index: 1000;
+}
+
+header { top: 0; }
+footer { bottom: 0; }
+
